@@ -1,0 +1,77 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap");
+
+:root {
+  --bg-main: #060913;
+  --bg-card: rgba(17, 25, 44, 0.65);
+  --bg-card-hover: rgba(26, 38, 66, 0.85);
+  --mint: #2dd4bf;
+  --mint-gradient: linear-gradient(135deg, #2dd4bf 0%, #06b6d4 100%);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-color: rgba(45, 212, 191, 0.15);
+  /* Bayangan 3D Tebal (X, Y, Blur, Spread) */
+  --shadow-3d:
+    0 15px 35px -5px rgba(0, 0, 0, 0.5), 0 5px 15px rgba(0, 0, 0, 0.3);
+  --shadow-3d-glow:
+    0 20px 40px -10px rgba(45, 212, 191, 0.25), 0 0 15px rgba(45, 212, 191, 0.1);
+}
+
+.light-theme {
+  --bg-main: #f0f4f8;
+  --bg-card: rgba(255, 255, 255, 0.8);
+  --bg-card-hover: rgba(255, 255, 255, 1);
+  --mint: #0d9488;
+  --mint-gradient: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-color: rgba(13, 148, 136, 0.2);
+  --shadow-3d:
+    0 15px 30px -5px rgba(148, 163, 184, 0.2),
+    0 5px 10px rgba(148, 163, 184, 0.1);
+  --shadow-3d-glow: 0 20px 40px -10px rgba(13, 148, 136, 0.15);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  /* Transformasi super smooth dengan cubic-bezier khusus animasi 3D */
+  transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* Memberikan efek kedalaman pandangan 3D */
+  perspective: 1000px;
+}
+
+/* Animasi 3D Melayang Otomatis */
+@keyframes float3D {
+  0% {
+    transform: translateY(0px) rotateX(0deg) rotateY(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotateX(2deg) rotateY(-2deg);
+  }
+  100% {
+    transform: translateY(0px) rotateX(0deg) rotateY(0deg);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--mint);
+}
